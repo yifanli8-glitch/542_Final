@@ -1,0 +1,20 @@
+# OpenAI Realtime API Voice System Requirements
+
+# WebRTC support
+aiortc>=1.5.0
+
+# Async HTTP client
+aiohttp>=3.9.0
+
+# Audio processing
+pyaudio>=0.2.13
+numpy>=1.24.0
+
+# Audio/Video codec support
+av>=10.0.0
+
+# VAD for QA Whisper (reduce hallucination on silence)
+webrtcvad>=2.0.10
+
+# Wake word (iroi) - local detection
+openwakeword>=0.6.0

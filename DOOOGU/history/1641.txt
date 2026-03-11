@@ -1,0 +1,46 @@
+
+root@dogu-Default-string:/workspace# python3 /workspace/DOOOGU/robot_ui.py --wake-mode openwakeword
+API Key loaded: sk-proj-...
+
+Using openWakeWord mode for wake word detection
+Base models ready
+openWakeWord model loaded: /workspace/DOOOGU/model/eyeroeee.onnx
+
+Voice feature enabled! Say 'iroi' to wake up
+
+Control keys:
+   1-8 - Switch modes (Default/Coming/Listening/Follow/Status/Map/Camera/Conversation)
+   9   - Lab selection
+   0   - Lab details
+   F/F11 - Fullscreen
+   ESC - Exit
+
+Say 'iroi' to wake up!
+
+Using ALSA device: hw:2,0
+Listening... Say 'iroi' to wake up
+Sound detected! (energy: 1558.5)
+Sound detected! (energy: 381.7)
+Sound detected! (energy: 1478.4)
+Sound detected! (energy: 1334.0)
+Sound detected! (energy: 1393.9)
+Sound detected! (energy: 1523.6)
+🔔 Wakeword Detected! (Confidence: 0.899)
+🔔 Wake word detected! (recognized: Hi, iRoi)
+🤖 Response: Hi! How can I help you today!
+Waiting for user input...
+Warning: Please install mpg123: sudo apt install mpg123
+Sound detected! (energy: 1839.4)
+Recognizing user input...
+User said: What is Olesko?
+Sending user input to GPT-Audio...
+🤖 DOGU: Olesko is a small village in western Ukraine, located in the Lviv region. It's known for Olesko Castle, a historic and picturesque fortress that dates back to the 13th century. The castle is one of the oldest and most famous castles in Ukraine and often attracts tourists interested in medieval history and architecture. It’s also known for being the birthplace of Polish King John III Sobieski.
+
+Let me know if you'd like more details about the castle or the history of the area!
+🤖 Response: Olesko is a small village in western Ukraine, located in the Lviv region. It's known for Olesko Castle, a historic and picturesque fortress that dates back to the 13th century. The castle is one of the oldest and most famous castles in Ukraine and often attracts tourists interested in medieval history and architecture. It’s also known for being the birthplace of Polish King John III Sobieski.
+
+Let me know if you'd like more details about the castle or the history of the area!
+Warning: Please install mpg123: sudo apt install mpg123
+Conversation completed, stopping listening
+^C
+Received exit signal, cleaning up...

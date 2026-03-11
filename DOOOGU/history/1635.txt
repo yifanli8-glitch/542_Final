@@ -1,0 +1,61 @@
+
+
+root@dogu-Default-string:/workspace# python3 /workspace/DOOOGU/robot_ui.py --wake-mode openwakeword
+API Key loaded: sk-proj-...
+
+Using openWakeWord mode for wake word detection
+Base models ready
+openWakeWord model loaded: /workspace/DOOOGU/model/eyeroeee.onnx
+
+Voice feature enabled! Say 'iroi' to wake up
+
+Control keys:
+   1-8 - Switch modes (Default/Coming/Listening/Follow/Status/Map/Camera/Conversation)
+   9   - Lab selection
+   0   - Lab details
+   F/F11 - Fullscreen
+   ESC - Exit
+
+Say 'iroi' to wake up!
+
+Using ALSA device: hw:2,0
+Listening... Say 'iroi' to wake up
+Sound detected! (energy: 3258.0)
+Sound detected! (energy: 433.6)
+Sound detected! (energy: 5254.7)
+Sound detected! (energy: 393.0)
+Sound detected! (energy: 4488.9)
+Sound detected! (energy: 380.7)
+Sound detected! (energy: 4914.2)
+Sound detected! (energy: 380.4)
+Sound detected! (energy: 3935.4)
+🔔 Wakeword Detected! (Confidence: 0.922)
+🔔 Wake word detected! (recognized: Hi, iRoi)
+🤖 Response: Hi! How can I help you today!Waiting for user input...
+
+Warning: Please install mpg123: sudo apt install mpg123
+Sound detected! (energy: 2737.3)
+Recognizing user input...
+User said: Oh, what's the weather?
+Sending user input to GPT-Audio...
+🤖 DOGU: The markup percentage is the percentage increase from the original cost to the selling price of an item. It’s often used in retail to show how much more an item is sold for compared to its original cost. 
+
+You can calculate it by using this formula: 
+
+Markup percentage = [(Selling Price - Cost) / Cost] * 100
+
+Would you like an example calculation or more details on how businesses use it?
+🤖 Response: The markup percentage is the percentage increase from the original cost to the selling price of an item. It’s often used in retail to show how much more an item is sold for compared to its original cost. 
+
+You can calculate it by using this formula: 
+
+Markup percentage = [(Selling Price - Cost) / Cost] * 100
+
+Would you like an example calculation or more details on how businesses use it?
+Warning: Please install mpg123: sudo apt install mpg123
+Conversation completed, stopping listening
+^C
+Received exit signal, cleaning up...
+
+
+

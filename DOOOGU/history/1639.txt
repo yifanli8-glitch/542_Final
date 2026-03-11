@@ -1,0 +1,42 @@
+
+root@dogu-Default-string:/workspace# python3 /workspace/DOOOGU/robot_ui.py --wake-mode openwakeword
+API Key loaded: sk-proj-...
+
+Using openWakeWord mode for wake word detection
+Base models ready
+openWakeWord model loaded: /workspace/DOOOGU/model/eyeroeee.onnx
+
+Voice feature enabled! Say 'iroi' to wake up
+
+Control keys:
+   1-8 - Switch modes (Default/Coming/Listening/Follow/Status/Map/Camera/Conversation)
+   9   - Lab selection
+   0   - Lab details
+   F/F11 - Fullscreen
+   ESC - Exit
+
+Say 'iroi' to wake up!
+
+Using ALSA device: hw:2,0
+Listening... Say 'iroi' to wake up
+Sound detected! (energy: 386.3)
+Sound detected! (energy: 1607.6)
+Sound detected! (energy: 1518.0)
+Sound detected! (energy: 1630.9)
+Sound detected! (energy: 1461.9)
+Sound detected! (energy: 1367.1)
+🔔 Wakeword Detected! (Confidence: 0.920)
+Waiting for user input...
+🔔 Wake word detected! (recognized: Hi, iRoi)
+🤖 Response: Hi! How can I help you today!
+Warning: Please install mpg123: sudo apt install mpg123
+Sound detected! (energy: 1492.5)
+Recognizing user input...
+User said: What is circuit?
+Sending user input to GPT-Audio...
+🤖 DOGU: A circuit is a closed path through which electric current can flow. It usually consists of components like resistors, capacitors, inductors, and power sources connected by conductive wires. When the circuit is complete, current flows and the components can perform different functions, like lighting a bulb or powering a device.
+🤖 Response: A circuit is a closed path through which electric current can flow. It usually consists of components like resistors, capacitors, inductors, and power sources connected by conductive wires. When the circuit is complete, current flows and the components can perform different functions, like lighting a bulb or powering a device.
+Warning: Please install mpg123: sudo apt install mpg123
+Conversation completed, stopping listening
+^C
+Received exit signal, cleaning up...

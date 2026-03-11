@@ -1,0 +1,44 @@
+
+root@dogu-Default-string:/workspace# python3 /workspace/DOOOGU/robot_ui.py --wake-mode openwakeword
+API Key loaded: sk-proj-...
+
+Using openWakeWord mode for wake word detection
+Base models ready
+openWakeWord model loaded: /workspace/DOOOGU/model/eyeroeee.onnx
+
+Voice feature enabled! Say 'iroi' to wake up
+
+Control keys:
+   1-8 - Switch modes (Default/Coming/Listening/Follow/Status/Map/Camera/Conversation)
+   9   - Lab selection
+   0   - Lab details
+   F/F11 - Fullscreen
+   ESC - Exit
+
+Say 'iroi' to wake up!
+
+Using ALSA device: hw:2,0
+Listening... Say 'iroi' to wake up
+Sound detected! (energy: 2054.3)
+Sound detected! (energy: 380.1)
+Sound detected! (energy: 1928.8)
+Sound detected! (energy: 1192.4)
+Sound detected! (energy: 1641.1)
+Sound detected! (energy: 782.3)
+Sound detected! (energy: 1499.4)
+Sound detected! (energy: 1823.2)
+🔔 Wakeword Detected! (Confidence: 0.878)
+🔔 Wake word detected! (recognized: Hi, iRoi)Waiting for user input...
+
+🤖 Response: Hi! How can I help you today!
+Warning: Please install mpg123: sudo apt install mpg123
+Sound detected! (energy: 2988.1)
+Recognizing user input...
+User said: What's the difference between the...
+Sending user input to GPT-Audio...
+🤖 DOGU: It seems like your question got cut off. Could you please complete it? I'd be happy to help explain the difference!
+Warning: Please install mpg123: sudo apt install mpg123
+Conversation completed, stopping listening
+🤖 Response: It seems like your question got cut off. Could you please complete it? I'd be happy to help explain the difference!
+^C
+Received exit signal, cleaning up...
