@@ -1,14 +1,9 @@
-"""
-BackButton - 返回按钮组件
-显示 ◀ 符号的圆形返回按钮
-"""
 from PyQt6.QtWidgets import QPushButton
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont
 
 
 class BackButton(QPushButton):
-    """返回按钮"""
     
     def __init__(self, parent=None):
         super().__init__("◀", parent)

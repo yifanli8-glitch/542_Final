@@ -1,6 +1,6 @@
 """
-LabDetailPanel - 实验室详情面板
-显示实验室的各个部分和问题
+LabDetailPanel - 
+
 """
 from PyQt6.QtWidgets import (
     QWidget, QLabel, QVBoxLayout, QHBoxLayout, QPushButton, QGridLayout
@@ -12,7 +12,7 @@ from ..widgets import LabButton, BackButton
 
 
 class LabDetailPanel(QWidget):
-    """实验室详情面板"""
+    """"""
     
     question_selected = pyqtSignal(str, str, int)  # (lab_name, section_name, question_num)
     back_clicked = pyqtSignal()
@@ -30,15 +30,12 @@ class LabDetailPanel(QWidget):
         layout.setContentsMargins(50, 50, 50, 50)
         layout.setSpacing(20)
         
-        # 顶部栏
         top_bar = QHBoxLayout()
         
-        # 返回按钮
         back_btn = BackButton()
         back_btn.clicked.connect(self.back_clicked.emit)
         top_bar.addWidget(back_btn)
         
-        # LAB 标签
         self.lab_label = QLabel("LAB 1")
         self.lab_label.setFont(QFont("Silkscreen", 14))
         self.lab_label.setStyleSheet("color: #888888;")
@@ -49,7 +46,6 @@ class LabDetailPanel(QWidget):
         
         layout.addSpacing(30)
         
-        # 标题
         self.title_label = QLabel("LAB 1")
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title_font = QFont("Silkscreen", 48)
@@ -60,7 +56,6 @@ class LabDetailPanel(QWidget):
         
         layout.addSpacing(40)
         
-        # LECTURE REVIEW 按钮
         lecture_btn = QPushButton("LECTURE REVIEW")
         lecture_btn.setFixedSize(380, 70)
         lecture_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -93,8 +88,7 @@ class LabDetailPanel(QWidget):
         layout.addStretch()
     
     def _add_section(self, parent_layout, icon: str, title: str, num_questions: int, section_id: str):
-        """添加一个问题分区"""
-        # 标题行
+        """"""
         title_layout = QHBoxLayout()
         
         icon_label = QLabel(icon)
@@ -111,7 +105,6 @@ class LabDetailPanel(QWidget):
         parent_layout.addLayout(title_layout)
         parent_layout.addSpacing(20)
         
-        # 问题按钮
         btn_container = QWidget()
         btn_layout = QGridLayout(btn_container)
         btn_layout.setSpacing(50)
@@ -130,7 +123,7 @@ class LabDetailPanel(QWidget):
         parent_layout.addWidget(btn_container)
     
     def set_lab(self, lab_num: int):
-        """设置当前实验室"""
+        """"""
         self.current_lab = lab_num
         self.lab_label.setText(f"LAB {lab_num}")
         self.title_label.setText(f"LAB {lab_num}")

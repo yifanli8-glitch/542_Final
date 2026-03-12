@@ -1,7 +1,3 @@
-"""
-UI 面板模块
-包含各种显示面板
-"""
 from .status_panel import StatusPanel
 from .camera_panel import CameraPanel, MJPEGStreamThread, LocalCameraThread
 from .lab_select_panel import LabSelectPanel

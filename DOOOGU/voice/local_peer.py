@@ -172,7 +172,6 @@ class LocalPeer:
         asyncio.create_task(self.monitor_audio_stall_and_track())
     
     async def _wait_for_datachannel(self, timeout: float = 10.0):
-        """等待 DataChannel 打开"""
         start = time.time()
         while time.time() - start < timeout:
             if self.data_channel and self.data_channel.readyState == "open":
@@ -182,7 +181,6 @@ class LocalPeer:
         raise RuntimeError("DataChannel did not open in time")
     
     async def _configure_session(self):
-        """配置 session（发送初始化事件）"""
         if not self.data_channel or self.data_channel.readyState != "open":
             logger.warning("DataChannel not open, skipping session config")
             return

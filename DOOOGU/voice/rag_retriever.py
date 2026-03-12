@@ -59,7 +59,7 @@ class RAGRetriever:
         if docs_dir:
             docs_path = Path(docs_dir)
         else:
-            docs_path = Path(__file__).parent.parent / "TechRAG" / "docs"
+            docs_path = Path(__file__).parent.parent / "docs"
         
         if docs_path.exists():
             self._load_and_chunk_documents(docs_path)

@@ -1,14 +1,9 @@
-"""
-LabButton - 实验室按钮组件
-用于实验室选择和问题选择
-"""
 from PyQt6.QtWidgets import QPushButton
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont
 
 
 class LabButton(QPushButton):
-    """实验室按钮组件"""
     
     def __init__(self, text: str, parent=None):
         super().__init__(text, parent)

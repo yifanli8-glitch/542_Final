@@ -94,7 +94,7 @@ class RealtimeVoiceAssistantRAG(QObject):
         
         # API Key
         self.api_key = api_key or OPENAI_API_KEY or os.getenv("OPENAI_API_KEY")
-        if not self.api_key or self.api_key == "YOUR_OPENAI_API_KEY" or "在这里填入你的API Key" in str(self.api_key):
+        if not self.api_key or self.api_key == "YOUR_OPENAI_API_KEY" or "API Key" in str(self.api_key):
             print("Warning: Please set OPENAI_API_KEY in config.py")
             self.api_key = None
         else:
@@ -140,7 +140,6 @@ class RealtimeVoiceAssistantRAG(QObject):
         self.user_transcript_buffer = []
 
     def clear_image_context(self):
-        """清空所有与图片相关的上下文（离开 QA Chat 时调用）"""
         self.last_image_analysis = ""
         self.image_context_history = []
 
@@ -240,7 +239,6 @@ class RealtimeVoiceAssistantRAG(QObject):
     def _init_wake_word_model(self):
         """Initialize OpenWakeWord model (expects model/eyeroeee.onnx)."""
         try:
-            # 先确保基础模型已下载（OpenWakeWord 需要 melspectrogram.onnx 等）
             try:
                 import openwakeword.utils
                 openwakeword.utils.download_models()
@@ -248,11 +246,9 @@ class RealtimeVoiceAssistantRAG(QObject):
             except Exception as e:
                 print(f"⚠️ [OpenWakeWord] Error downloading base models (may already exist): {e}")
             
-            # 加载自定义唤醒词模型
             model_dir = os.path.join(os.path.dirname(__file__), "..", "model")
             model_path = os.path.join(model_dir, "eyeroeee.onnx")
             if not os.path.exists(model_path):
-                # 若只有 .tflite，提示需要 .onnx（OpenWakeWord 用 onnx）
                 tflite_path = os.path.join(model_dir, "eyeroeee.tflite")
                 if os.path.exists(tflite_path):
                     print(f"⚠️ [OpenWakeWord] Wake word model not found: {model_path}")
@@ -270,11 +266,11 @@ class RealtimeVoiceAssistantRAG(QObject):
             self.oww_model = None
     
     def _load_documents(self, docs_dir: str = None) -> str:
-        """Load RAG documents from TechRAG/docs/"""
+        """Load RAG documents from docs/."""
         if docs_dir:
             docs_path = Path(docs_dir)
         else:
-            docs_path = Path(__file__).parent.parent / "TechRAG" / "docs"
+            docs_path = Path(__file__).parent.parent / "docs"
         
         if not docs_path.exists():
             print(f"Info: Docs directory not found: {docs_path}")
@@ -348,25 +344,13 @@ class RealtimeVoiceAssistantRAG(QObject):
         print("🎙️ [Direct] Conversation thread started")
     
     def record_audio(self, duration: int = 10, silence_threshold: float = 500) -> str:
-        """
-        录音并保存为 WAV 文件
-        
-        Args:
-            duration: 最大录音时长（秒）
-            silence_threshold: 静音检测阈值
-            
-        Returns:
-            录音文件路径
-        """
         import subprocess
         import wave
         import struct
         
-        # 创建临时文件
         timestamp = int(time.time() * 1000)
         wav_path = f"/tmp/recording_{timestamp}.wav"
         
-        # 使用 arecord 录音
         cmd = [
             'arecord',
             '-D', self.device_name,
@@ -378,8 +362,6 @@ class RealtimeVoiceAssistantRAG(QObject):
         ]
         
         try:
-            # 开始录音（会等待录音完成或用户停止）
-            # 只关心错误：将 stderr 捕获并在失败时打印出来
             result = subprocess.run(
                 cmd,
                 check=True,
@@ -399,10 +381,6 @@ class RealtimeVoiceAssistantRAG(QObject):
             return None
     
     def _record_user_input(self, duration: int = 10) -> str:
-        """
-        QA 模式用的录音入口，与 record_audio 一致。
-        返回 WAV 路径，失败返回 None。
-        """
         return self.record_audio(duration=duration) or None
     
     def _passes_energy_filter(
@@ -415,11 +393,6 @@ class RealtimeVoiceAssistantRAG(QObject):
         band_high_hz: float = 3400.0,
         _debug: bool = True,
     ) -> bool:
-        """
-        轻量二次过滤：RMS 能量 + 语音频带比。
-        - RMS 太小视为静音/噪音，丢弃。
-        - 300–3400Hz 能量占比太低说明以低频轰鸣或高频摩擦为主，非人声，丢弃。
-        """
         if len(pcm_bytes) < 2:
             if _debug:
                 print("🔇 [EnergyFilter] Skip: too short")
@@ -427,13 +400,11 @@ class RealtimeVoiceAssistantRAG(QObject):
         samples = np.frombuffer(pcm_bytes, dtype=np.int16)
         if samples.size == 0:
             return False
-        # RMS（int16 尺度）
         rms = np.sqrt(np.mean(samples.astype(np.float64) ** 2))
         if rms < rms_threshold:
             if _debug:
                 print(f"🔇 [EnergyFilter] Reject: RMS={rms:.0f} < {rms_threshold}")
             return False
-        # 语音频带能量占比：FFT 后 300–3400Hz 功率 / 总功率
         n = samples.size
         window = np.hanning(n)
         spectrum = np.fft.rfft(samples.astype(np.float64) * window)
@@ -452,21 +423,9 @@ class RealtimeVoiceAssistantRAG(QObject):
         return True
 
     def _extract_speech_with_vad(self, wav_path: str, min_speech_sec: float = 0.4) -> str:
-        """
-        用 VAD 从整段录音中只保留有人声的片段，再经 RMS + 语音频带比二次过滤，写入新 WAV。
-        若无人声或总人声时长 < min_speech_sec，或未通过能量/频带过滤，不调用 Whisper，减少幻觉。
-        
-        Args:
-            wav_path: 原始 WAV 路径（建议 16kHz 单声道 16bit）
-            min_speech_sec: 最少语音时长（秒），低于则视为静音
-            
-        Returns:
-            只含人声片段的临时 WAV 路径；无有效人声时返回 None
-        """
         try:
             import webrtcvad
         except ImportError:
-            # 未安装 webrtcvad 时直接返回原文件，不做 VAD
             return wav_path
         
         try:
@@ -481,14 +440,13 @@ class RealtimeVoiceAssistantRAG(QObject):
             print(f"⚠️ [VAD] Cannot read WAV: {e}")
             return wav_path
         
-        # 30ms 一帧，16kHz -> 480 samples = 960 bytes
         frame_duration_ms = 30
         frame_len = int(sr * frame_duration_ms / 1000) * 2  # bytes
         n_frames = len(pcm) // frame_len
         if n_frames == 0:
             return None
         
-        vad = webrtcvad.Vad(2)  # 0-3，2 为中等攻击性
+        vad = webrtcvad.Vad(2)
         speech_frames = []
         for i in range(n_frames):
             start = i * frame_len
@@ -507,7 +465,6 @@ class RealtimeVoiceAssistantRAG(QObject):
             return None
         
         out_pcm = b''.join(speech_frames)
-        # 二次过滤：RMS 阈值 + 语音频带比（300–3400Hz）
         if not self._passes_energy_filter(out_pcm, sr):
             return None
         fd, out_path = tempfile.mkstemp(suffix='_vad.wav')
@@ -520,16 +477,6 @@ class RealtimeVoiceAssistantRAG(QObject):
         return out_path
     
     def transcribe_audio(self, audio_path: str, use_vad: bool = True) -> str:
-        """
-        使用 Whisper API 转录音频。QA 路径默认先做 VAD，只对人声片段转写，减少静音幻觉。
-        
-        Args:
-            audio_path: 音频文件路径
-            use_vad: 是否先用 VAD 提取人声再送 Whisper（默认 True）
-            
-        Returns:
-            转录文本
-        """
         vad_path = None
         try:
             if use_vad:
@@ -561,22 +508,12 @@ class RealtimeVoiceAssistantRAG(QObject):
                     pass
     
     def text_to_speech(self, text: str) -> str:
-        """
-        使用 TTS API 将文本转换为语音
-        
-        Args:
-            text: 要转换的文本
-            
-        Returns:
-            音频文件路径
-        """
         print(f"🔊 [TTS] Converting text to speech ({len(text)} chars)...")
         
         try:
             from openai import OpenAI
             client = OpenAI(api_key=self.api_key)
             
-            # 创建临时文件
             timestamp = int(time.time() * 1000)
             audio_path = f"/tmp/tts_{timestamp}.mp3"
             
@@ -586,7 +523,6 @@ class RealtimeVoiceAssistantRAG(QObject):
                 input=text
             )
             
-            # 保存音频
             response.stream_to_file(audio_path)
             print(f"✅ [TTS] Saved to {audio_path}")
             return audio_path
@@ -598,18 +534,11 @@ class RealtimeVoiceAssistantRAG(QObject):
             return None
     
     def play_audio(self, audio_path: str):
-        """
-        播放音频文件
-        
-        Args:
-            audio_path: 音频文件路径
-        """
         import subprocess
         
         print(f"▶️ [Playback] Playing {audio_path}...")
         
         try:
-            # 使用 mpg123 播放 MP3（或 aplay 播放 WAV）
             if audio_path.endswith('.mp3'):
                 cmd = ['mpg123', '-q', audio_path]
             else:
@@ -639,9 +568,6 @@ class RealtimeVoiceAssistantRAG(QObject):
                 retrieval_result = self.rag_retriever.retrieve(user_message)
                 
                 # Check if retrieval failed (low confidence)
-                # 之前这里直接返回 RAG_NO_ANSWER_MESSAGE（\"I can't find this in the lab knowledge base...\")
-                # 现在不再直接拒答，而是降级为“无检索结果”，让后续仍然调用 LLM，
-                # 由 LLM 基于整体 docs_context 和（如果有）图片来尽量回答。
                 if retrieval_result["status"] == "no_answer":
                     retrieval_result = None
             
@@ -813,8 +739,6 @@ class RealtimeVoiceAssistantRAG(QObject):
                     if scores and scores[-1] > 0.5:
                         print(f"Wake word detected! (score: {scores[-1]:.2f})")
                         
-                        # Emit wake word signal → UI 会切换到 Lab Select，并调用 stop_listening()
-                        # 不在此处启动 AI 对话；对话仅在用户点击 question 进入 QA Chat 后由 _start_qa_conversation_direct() 启动
                         self.wake_word_detected.emit("iroi")
                         self.oww_model.prediction_buffer[mdl].clear()
             

@@ -1,7 +1,3 @@
-"""
-LabSelectPanel - 实验室选择面板
-显示所有可用的实验室
-"""
 from PyQt6.QtWidgets import QWidget, QLabel, QVBoxLayout, QGridLayout
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QFont
@@ -10,9 +6,8 @@ from ..widgets import LabButton, BackButton
 
 
 class LabSelectPanel(QWidget):
-    """实验室选择面板"""
     
-    lab_selected = pyqtSignal(int)  # 选择的实验室编号
+    lab_selected = pyqtSignal(int)
     back_clicked = pyqtSignal()
     
     def __init__(self, parent=None):
@@ -26,14 +21,12 @@ class LabSelectPanel(QWidget):
         layout.setContentsMargins(50, 50, 50, 50)
         layout.setSpacing(30)
         
-        # 返回按钮
         back_btn = BackButton()
         back_btn.clicked.connect(self.back_clicked.emit)
         layout.addWidget(back_btn, alignment=Qt.AlignmentFlag.AlignLeft)
         
         layout.addSpacing(30)
         
-        # 标题
         title = QLabel("PLEASE SELECT\nA LAB SECTION")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title_font = QFont("Silkscreen", 48)
@@ -44,16 +37,14 @@ class LabSelectPanel(QWidget):
         
         layout.addSpacing(80)
         
-        # 分类标题
         section_title = QLabel("SENSOR AND CIRCUIT")
         section_title.setFont(QFont("Silkscreen", 32))
         section_title.setStyleSheet("color: #C9D9E8;")
-        section_title.setContentsMargins(65, 0, 0, 0)  # 左边距对齐按钮
+        section_title.setContentsMargins(65, 0, 0, 0)
         layout.addWidget(section_title, alignment=Qt.AlignmentFlag.AlignLeft)
         
         layout.addSpacing(30)
         
-        # LAB 按钮网格
         grid_container = QWidget()
         grid_layout = QGridLayout(grid_container)
         grid_layout.setSpacing(50)
